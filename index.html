@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>전통 오목 - Classic Omok Edition</title>
+  <meta name="description" content="고풍스러운 원목 바둑판 테마의 18x18 사용자 vs 컴퓨터 또는 사용자 vs 사용자 클래식 오목 대전 게임">
+  <!-- Google Fonts for Traditional Aesthetics -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Noto+Serif+KR:wght@400;700;900&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+  <!-- FontAwesome for Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Background Traditional Effect -->
+  <div class="traditional-bg"></div>
+
+  <!-- Audio Toggle Button (floating top right) -->
+  <button id="audio-toggle-btn" class="icon-btn audio-btn" title="음소거/음소거 해제">
+    <i class="fas fa-volume-up"></i>
+  </button>
+
+  <main class="app-container">
+
+    <!-- 1. INTRO SCREEN -->
+    <section id="intro-screen" class="screen active">
+      <div class="intro-content">
+        <div class="logo-container">
+          <div class="brush-circle"></div>
+          <h1 class="logo-title" id="main-title">정통<span>오목</span></h1>
+          <p class="logo-subtitle">CLASSIC GOMOKU PROTOCOL 18x18</p>
+        </div>
+        
+        <div class="intro-actions">
+          <button id="start-pve-btn" class="traditional-btn gold-glow">
+            <span class="btn-text">인공지능 대국 (vs AI)</span>
+            <span class="btn-border"></span>
+          </button>
+          <button id="start-pvp-btn" class="traditional-btn secondary-btn">
+            <span class="btn-text">2인 대국 (1vs1 PvP)</span>
+            <span class="btn-border"></span>
+          </button>
+        </div>
+
+        <div class="game-rules-card">
+          <h3><i class="fas fa-scroll"></i> 대국 규칙 (RULES)</h3>
+          <ul>
+            <li><span class="bullet gold"></span>18x18 크기의 명품 은행나무 바둑판에서 대국이 펼쳐집니다.</li>
+            <li><span class="bullet white"></span><strong>인공지능 대국</strong>: 사용자(백돌, 선공) vs 인공지능(흑돌, 후공)</li>
+            <li><span class="bullet black"></span><strong>2인 대국</strong>: 1P(흑돌, 선공) vs 2P(백돌, 후공) 순으로 교대 대국</li>
+            <li><span class="bullet gold"></span>가로, 세로, 혹은 대각선으로 5개의 돌을 먼저 연결하면 승리합니다.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. GAME SCREEN -->
+    <section id="game-screen" class="screen">
+      <div class="game-container">
+        
+        <!-- Left Side: Dashboard -->
+        <div class="game-dashboard">
+          
+          <div class="player-cards">
+            <!-- Player 1 Card (Black or White based on mode) -->
+            <div id="player-user-card" class="player-card active-turn player-white">
+              <div class="avatar-glow"></div>
+              <div class="avatar"><i class="fas fa-user-circle"></i></div>
+              <div class="player-info">
+                <span class="player-tag" id="player1-tag">PLAYER 1</span>
+                <span class="player-name" id="player1-name">사용자 (백돌)</span>
+              </div>
+              <div class="stone-preview stone-white" id="player1-stone"></div>
+            </div>
+
+            <div class="vs-divider">對局</div>
+
+            <!-- Player 2 Card (Black or White based on mode) -->
+            <div id="player-cpu-card" class="player-card player-black">
+              <div class="avatar-glow"></div>
+              <div class="avatar"><i class="fas fa-desktop" id="player2-icon"></i></div>
+              <div class="player-info">
+                <span class="player-tag" id="player2-tag">COMPUTER</span>
+                <span class="player-name" id="player2-name">인공지능 (흑돌)</span>
+              </div>
+              <div class="stone-preview stone-black" id="player2-stone"></div>
+            </div>
+          </div>
+
+          <!-- Status Box -->
+          <div class="status-panel">
+            <div class="status-title">대국 진행 상태</div>
+            <div id="status-message" class="status-val text-pulse">사용자 차례 (YOUR TURN)</div>
+            <div class="stats-row">
+              <div class="stat-box">
+                <span class="stat-label">수 (MOVES)</span>
+                <span id="move-counter" class="stat-value">00</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">시간 (TIME)</span>
+                <span id="game-timer" class="stat-value">00:00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Game Actions -->
+          <div class="control-panel">
+            <button id="reset-btn" class="action-btn">
+              <i class="fas fa-redo-alt"></i> 대국 재시작
+            </button>
+            <button id="menu-btn" class="action-btn secondary">
+              <i class="fas fa-sign-out-alt"></i> 메인 화면으로
+            </button>
+          </div>
+
+        </div>
+
+        <!-- Right Side: Omok Board -->
+        <div class="board-wrapper">
+          <div class="board-outer">
+            <div class="board-border-glow"></div>
+            <div id="omok-board" class="board">
+              <!-- Dynamically generated 18x18 intersections via JS -->
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 3. RESULT SCREEN -->
+    <section id="result-screen" class="screen">
+      <div class="result-card">
+        <div class="result-header">
+          <div id="result-glow" class="result-glow-effect"></div>
+          <h2 id="result-title" class="result-title-text">대국 종료</h2>
+          <p id="result-subtitle" class="result-subtitle-text">승자가 결정되었습니다.</p>
+        </div>
+
+        <div class="result-stats">
+          <div class="r-stat">
+            <span class="r-label">총 둔 수 (MOVES)</span>
+            <span id="result-moves" class="r-val">34</span>
+          </div>
+          <div class="r-stat">
+            <span class="r-label">대국 시간 (TIME)</span>
+            <span id="result-time" class="r-val">02:15</span>
+          </div>
+          <div class="r-stat">
+            <span class="r-label">승리자 (WINNER)</span>
+            <span id="result-winner" class="r-val winner-white">사용자</span>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button id="play-again-btn" class="traditional-btn gold-glow">
+            <span class="btn-text">다시 하기</span>
+            <span class="btn-border"></span>
+          </button>
+          <button id="exit-btn" class="traditional-btn secondary-btn">
+            <span class="btn-text">메인 화면</span>
+          </button>
+        </div>
+      </div>
+      <!-- Particle canvas for win/loss celebration -->
+      <canvas id="confetti-canvas"></canvas>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
